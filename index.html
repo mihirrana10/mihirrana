@@ -1,1667 +1,477 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<html lang="en-US">
 
 <head>
     <meta charset="utf-8">
     <title>Mihir Rana | Senior IT Developer Portfolio</title>
     <meta name="description" content="Mihir Rana - Senior IT Developer & Systems Engineer Portfolio">
     <meta name="keywords" content="Mihir Rana, IT Developer, Systems Engineer, Software Developer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#040407">
 
-    <!-- Mobile Specific Metas -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-    <!-- Bootstrap  -->
-    <link rel="stylesheet" type="text/css" href="asset/css/bootstrap.css">
-    <link rel="stylesheet" type="text/css" href="asset/css/bootstrap-select.min.css">
-
-    <!-- Theme Style -->
-    <link rel="stylesheet" type="text/css" href="asset/css/styles.css">
-    <link rel="stylesheet" type="text/css" href="asset/css/swiper-bundle.min.css">
-    <link rel="stylesheet" type="text/css" href="asset/css/odometer.min.css">
-    <link rel="stylesheet" type="text/css" href="asset/css/lightbox.min.css">
-
-    <!-- Animation Style -->
-    <link rel="stylesheet" type="text/css" href="asset/css/animate.min.css">
-
-    <!-- Font -->
-    <link rel="stylesheet" href="asset/font/fonts.css">
-
-    <!-- Icon -->
-    <link rel="stylesheet" type="text/css" href="asset/icons/icomoon/style.css">
-
-    <!-- Favicon and Touch Icons  -->
     <link rel="shortcut icon" href="asset/images/logo/favicon.png">
     <link rel="apple-touch-icon-precomposed" href="asset/images/logo/favicon.png">
-    <!-- Premium Dark Grid Backdrop Styles & Mobile Scroll Fix -->
-    <style>
-        .dark-grid-bg {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background-color: #000000;
-            z-index: -50;
-            overflow: hidden;
-            pointer-events: none !important;
-        }
-        .dark-grid-bg::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 45px 45px;
-            /* illuminated mouse tracking spotlight */
-            mask-image: radial-gradient(circle 200px at var(--mouse-x, -1000px) var(--mouse-y, -1000px), black 10%, transparent 80%);
-            -webkit-mask-image: radial-gradient(circle 200px at var(--mouse-x, -1000px) var(--mouse-y, -1000px), black 10%, transparent 80%);
-            pointer-events: none !important;
-        }
 
-        .tf-sidebar-menu:not(.active) {
-            pointer-events: none !important;
-            visibility: hidden !important;
-        }
-        .tf-sidebar-menu.active {
-            pointer-events: auto !important;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 
-        /* Mobile Scroll & Touch Trapping Fix */
-        @media (max-width: 1200px) {
-            html, body {
-                overflow-x: hidden !important;
-                overflow-y: auto !important;
-                height: auto !important;
-                min-height: 100% !important;
-                -webkit-overflow-scrolling: touch !important;
-                touch-action: pan-y !important;
-            }
-
-            #wrapper {
-                overflow: visible !important;
-                overflow-x: clip !important;
-                position: relative !important;
-                height: auto !important;
-                min-height: 100% !important;
-            }
-
-            .left-sidebar {
-                position: static !important;
-                transform: none !important;
-                max-height: none !important;
-                height: auto !important;
-                overflow: visible !important;
-                overflow-y: visible !important;
-                touch-action: pan-y !important;
-            }
-
-            .main-content {
-                overflow: visible !important;
-                touch-action: pan-y !important;
-            }
-        }
-    </style>
-
+    <link rel="stylesheet" href="asset/css/spatial3d.css">
 </head>
 
-<body class="counter-scroll">
-    <!-- Start Wrapper -->
-    <div id="wrapper">
+<body>
+    <!-- True 3D Z-Axis Fly-Through Canvas -->
+    <canvas id="sp-canvas" aria-hidden="true"></canvas>
+    <div class="sp-vignette" aria-hidden="true"></div>
 
-        <!-- Solid Black Background with Interactive Dark Grid -->
-        <div class="dark-grid-bg"></div>
-
-        <!-- tf-btn-menu -->
-        <div class="tf-btn-menu">
-            <img src="asset/icons/dashboard.svg" alt="">
+    <!-- Minimal Top Brand + Live Availability -->
+    <header class="sp-topbar">
+        <a href="#home" class="sp-top-brand" aria-label="Mihir Rana">
+            <img src="asset/images/section/Mihir Rana Signature.png.png" alt="Mihir Rana" class="sp-sig">
+        </a>
+        <div class="sp-top-status">
+            <span class="sp-pulse" aria-hidden="true"></span>
+            <span class="long">Available Turn Your Ideas Into Impact</span>
         </div>
-        <!-- /tf-btn-menu -->
+    </header>
 
-        <!-- tf-sidebar-menu -->
-        <div class="tf-sidebar-menu tf-canvas">
-            <div class="overlay"></div>
-            <div class="sidebar-menu-inner">
-                <div class="sidebar-wrap">
-                    <div class="sidebar-heading">
-                        <div class="heading text-body-1 dot-before">Menu</div>
-                        <span class="close-canvas">
-                            <i class="icon icon-times-solid"></i>
-                        </span>
-                    </div>
-                    <ul class="sidebar-nav nav-scroll">
-                        <li>
-                            <a class="scroll-to active" href="#home">
-                                <i class="icon icon-home-solid"></i><span class="text-body-2">Home</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="scroll-to" href="#experience">
-                                <i class="icon icon-toolbox-solid"></i><span class="text-body-2">Experience</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="scroll-to" href="#works">
-                                <i class="icon icon-tasks-solid"></i><span class="text-body-2">Selected Works</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="scroll-to" href="#services">
-                                <i class="icon icon-stream-solid"></i><span class="text-body-2">Services</span>
-                            </a>
-                        </li>
-                        <!-- <li>
-                            <a class="scroll-to" href="#about">
-                                <i class="icon icon-user-solid"></i><span class="text-body-2">About</span>
-                            </a>
-                        </li> -->
-                        <li>
-                            <a class="scroll-to" href="#testimonial">
-                                <i class="icon icon-poll-h-solid"></i><span class="text-body-2">Testimonial</span>
-                            </a>
-                        </li>
-                        <!-- <li>
-                            <a class="scroll-to" href="#partners">
-                                <i class="icon icon-user-friends-solid"></i><span class="text-body-2">Partners</span>
-                            </a>
-                        </li> -->
-                        <!-- <li>
-                            <a class="scroll-to" href="#awards">
-                                <i class="icon icon-ring-solid"></i><span class="text-body-2">Awards</span>
-                            </a>
-                        </li> -->
-                        <!-- <li>
-                            <a class="scroll-to" href="#pricing">
-                                <i class="icon icon-tags-solid"></i><span class="text-body-2">Pricing</span>
-                            </a>
-                        </li> -->
-                        <li>
-                            <a class="scroll-to" href="#faqs">
-                                <i class="icon icon-comment-alt-solid"></i><span class="text-body-2">FAQs</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="scroll-to" href="#contact">
-                                <i class="icon icon-envelope-solid"></i><span class="text-body-2">Contact</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="sidebar-social">
-                    <div class="heading text-body-1 dot-before">Social Network</div>
-                    <ul class="social-links">
-                        <li>
-                            <a href="https://www.linkedin.com/in/mihir-rana-024016186/" target="_blank"
-                                rel="noopener noreferrer">
-                                <i class="icon icon-linkedin-in"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.instagram.com/rmihirrrrr/" target="_blank" rel="noopener noreferrer">
-                                <i class="icon icon-instagram"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.facebook.com/mihir.rana.779" target="_blank" rel="noopener noreferrer">
-                                <i class="icon icon-facebook-f"></i>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-        <!-- /tf-sidebar-menu -->
+    <!-- 3D Depth Meter -->
+    <div class="sp-depth-meter" aria-hidden="true">
+        <div class="sp-depth-rail"><div class="sp-depth-fill" id="sp-depth-fill"></div></div>
+        <span class="sp-depth-label" id="sp-depth-text">Z 000M</span>
+    </div>
 
-        <!-- tf-setting-color -->
-        <div class="tf-setting-color tf-canvas">
-            <!-- <div class="btn-setting-color">
-                <i class="icon icon-cog-solid"></i>
-            </div> -->
-            <div class="inner">
-                <div class="overlay"></div>
-                <div class="setting-color-option">
-                    <span class="close-canvas">
-                        <i class="icon icon-times-solid"></i>
-                    </span>
-                    <h2 class="heading">Configuration</h2>
-                    <div class="settings-color-option-inner">
-                        <h6 class="title">COLORS</h6>
-                        <div class="settings-color list-choose">
-                            <a href="javascript:void(0);" class="choose-item active"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
-                            <a href="javascript:void(0);" class="choose-item"></a>
+    <!-- Vision-OS Style Floating Bottom Dock -->
+    <nav class="sp-dock" aria-label="Primary navigation">
+        <a class="sp-dock-link active" href="#home">Home</a>
+        <a class="sp-dock-link" href="#works">Works</a>
+        <a class="sp-dock-link" href="#tech-stack">Stack</a>
+        <a class="sp-dock-link" href="#experience">Experience</a>
+        <a class="sp-dock-link" href="#services">Services</a>
+        <a class="sp-dock-link" href="#testimonial">Testimonial</a>
+        <a class="sp-dock-link" href="#faqs">FAQs</a>
+        <a class="sp-dock-link" href="#contact">Contact</a>
+    </nav>
+
+    <main class="sp-world">
+        <!-- ================================================================
+             HERO — FLOATING 3D MONOLITH PORTRAIT
+             ================================================================ -->
+        <section class="sp-section sp-hero" id="home">
+            <div class="sp-container">
+                <div class="sp-hero-grid">
+                    <div>
+                        <div class="sp-hero-loc">Remote • Available Worldwide</div>
+                        <div class="sp-eyebrow">Introduction</div>
+                        <h1 class="sp-hero-h1">
+                            Building <span>Scalable, <em>AI-Powered</em></span> Software
+                        </h1>
+                        <p class="sp-hero-desc">
+                            Senior IT Developer crafting end-to-end web, mobile, cloud, and OpenAI products — built to launch fast and scale reliably.
+                        </p>
+                        <div class="sp-hero-actions">
+                            <a href="#contact" class="sp-btn sp-btn--gold">
+                                <span>Get in touch with me</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                            </a>
+                            <button type="button" class="sp-btn sp-btn--glass" data-copy-email="mihirjariwala399@gmail.com">
+                                <span>mihirjariwala399@gmail.com</span>
+                            </button>
                         </div>
-
-                        <h6 class="title">THREE DIMENSIONAL SHAPES</h6>
-                        <ul class="settings-themes">
-                            <li><a href="javascript:void(0);" data-video="video3.mp4">Water Waves</a></li>
-                            <li><a href="javascript:void(0);" data-video="video2.mp4" class="active">3D Abstract Ball</a></li>
-                            <li><a href="javascript:void(0);" data-video="video1.mp4">Earth Lines Sphere</a></li>
-                            <li><a href="javascript:void(0);" data-video="none">Solid Color Only</a></li>
-                            <li><a href="javascript:void(0);" data-video="video5.mp4">Simple Strings</a></li>
+                        <ul class="sp-hero-tags">
+                            <li class="sp-chip">Backend: Node.js / Laravel / Python / .NET Core</li>
+                            <li class="sp-chip">Frontend: ReactJS / NextJS / AngularJS</li>
+                            <li class="sp-chip">Mobile: Flutter / React Native</li>
+                            <li class="sp-chip">Cloud: AWS / GCP / Azure</li>
+                            <li class="sp-chip">AI Integrations: OpenAI</li>
                         </ul>
                     </div>
-                </div>
-            </div>
-        </div>
-        <!-- /tf-setting-color -->
 
-        <!-- right-nav -->
-        <ul class="right-nav nav-scroll">
-            <li>
-                <a class="scroll-to active" href="#home">
-                    <i class="icon icon-home-solid"></i>
-                    <span class="tooltip text-body-3">Home</span>
-                </a>
-            </li>
-            <li>
-                <a class="scroll-to" href="#experience">
-                    <i class="icon icon-toolbox-solid"></i>
-                    <span class="tooltip text-body-3">Experience</span>
-                </a>
-            </li>
-            <li>
-                <a class="scroll-to" href="#works">
-                    <i class="icon icon-tasks-solid"></i>
-                    <span class="tooltip text-body-3">Works</span>
-                </a>
-            </li>
-            <li>
-                <a class="scroll-to" href="#services">
-                    <i class="icon icon-stream-solid"></i>
-                    <span class="tooltip text-body-3">Services</span>
-                </a>
-            </li>
-            <!-- <li>
-                <a class="scroll-to" href="#about">
-                    <i class="icon icon-user-solid"></i>
-                    <span class="tooltip text-body-3">About</span>
-                </a>
-            </li> -->
-            <li>
-                <a class="scroll-to" href="#testimonial">
-                    <i class="icon icon-poll-h-solid"></i>
-                    <span class="tooltip text-body-3">Testimonial</span>
-                </a>
-            </li>
-            <!-- <li>
-                <a class="scroll-to" href="#pricing">
-                    <i class="icon icon-tags-solid"></i>
-                    <span class="tooltip text-body-3">Pricing</span>
-                </a>
-            </li> -->
-            <li>
-                <a class="scroll-to" href="#faqs">
-                    <i class="icon icon-comment-alt-solid"></i>
-                    <span class="tooltip text-body-3">FAQs</span>
-                </a>
-            </li>
-            <li>
-                <a class="scroll-to" href="#contact">
-                    <i class="icon icon-envelope-solid"></i>
-                    <span class="tooltip text-body-3">Contact</span>
-                </a>
-            </li>
-        </ul>
-        <!-- /right-nav -->
-
-        <!-- left-sidebar -->
-        <div class="left-sidebar">
-            <div class="heading justify-content-center">
-                <!-- <img src="asset/images/logo/logo-1.svg" alt=""> -->
-                <div class="box-status">
-                    <div class="dot"></div>
-                    <!-- <div class="text-body-1">Let’s Create Your Next Big Idea</div> -->
-                    <!-- <div class="text-body-1">Ready to Tackle Your Next Challenge</div> -->
-                    <div class="text-body-1">Available Turn Your Ideas Into Impact</div>
-                </div>
-            </div>
-            <div class="image">
-                <div class="avatar avatar-wrap">
-                    <img class="lazyload avatar-bg" src="asset/images/avatar/Mihir Rana.png"
-                        data-src="asset/images/avatar/Mihir Rana.png" alt="">
-                    <img class="lazyload avatar-no-bg" style="display: none;" src="asset/images/avatar/avatar-1.png"
-                        data-src="asset/images/avatar/avatar-1.png" alt="">
-                </div>
-                <img class="lazyload signature" src="asset/images/section/Mihir Rana Signature.png.png"
-                    data-src="asset/images/section/Mihir Rana Signature.png.png" alt="">
-            </div>
-            <div class="infor">
-                <h6 class="mail letter-spacing-0">
-                    <a href="mailto:mihirjariwala399@gmail.com">mihirjariwala399@gmail.com</a>
-                </h6>
-                <!-- <div class="text-body-2 address">Based in San Fransisco, CA</div> -->
-            </div>
-            <ul class="social-links justify-content-center">
-                <!-- <li>
-                    <a href="#"><i class="icon icon-twitter-x"></i></a>
-                </li> -->
-                <li>
-                    <a href="https://www.linkedin.com/in/mihir-rana-024016186/" target="_blank"
-                        rel="noopener noreferrer">
-                        <i class="icon icon-linkedin-in"></i>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.instagram.com/rmihirrrrr/" target="_blank" rel="noopener noreferrer">
-                        <i class="icon icon-instagram"></i>
-                    </a>
-                </li>
-                <li>
-                    <a href="https://www.facebook.com/mihir.rana.779" target="_blank" rel="noopener noreferrer">
-                        <i class="icon icon-facebook-f"></i>
-                    </a>
-                </li>
-            </ul>
-            <a href="#contact" class="bot-button">
-                <div class="text-body-1 text">Get in touch with me</div>
-                <i class="icon icon-arrow-top-right"></i>
-            </a>
-        </div>
-        <!-- /left-sidebar -->
-
-        <!-- main-content -->
-        <div class="main-content relative">
-            <!-- section-hero -->
-            <section class="section-hero" id="home">
-                <div class="tf-container">
-                    <div class="row">
-                        <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                            <div class="icon-gradient"></div>
-                            <!-- <div class="text-body-1 infor split-text split-lines-transform">San Francisco, CA 10:24 AM</div> -->
-                            <!-- <div class="text-body-1 infor split-text split-lines-transform"></div> -->
-                            <div class="text-body-1 infor split-text split-lines-transform">Remote • Available Worldwide
-                                for Freelance</div>
-                            <div class="main-title">
-                                <div class="text-body-1 dot-before subtitle">Introduction</div>
-                                <h1 class="title split-text effect-right">Crafting Scalable, Intelligent and
-                                    High-Performance IT & <br> Software Solutions</h1>
-                                <div class="text-body-2 text">
-                                    I'm a hands-on Senior IT Developer who delivers end-to-end products — from backend
-                                    APIs and cloud infrastructure to responsive UIs and AI-powered features and I help
-                                    businesses launch fast, scale reliably, and integrate modern
-                                    technologies like OpenAI, real-time data using WebSockets, and CI/CD pipelines.
-                                </div>
-                            </div>
-                            <div class="indicators">
-                                <ul class="list-tags">
-                                    <li><a class="text-body-2 wow fadeInUp" href="#">Backend: Node.js / Laravel / Python
-                                            / .NET Core</a></li>
-                                    <li><a class="text-body-2 wow fadeInUp" data-wow-delay="0.1s" href="#">Frontend:
-                                            ReactJS / NextJS / AngularJS</a></li>
-                                    <li><a class="text-body-2 wow fadeInUp" data-wow-delay="0.2s" href="#">Mobile:
-                                            Flutter / React Native</a></li>
-                                    <li><a class="text-body-2 wow fadeInUp" data-wow-delay="0.3s" href="#">Cloud: AWS /
-                                            GCP / Azure</a></li>
-                                    <li><a class="text-body-2 wow fadeInUp" data-wow-delay="0.4s" href="#">AI
-                                            Integrations: OpenAI </a></li>
-                                </ul>
-
-                                <div class="indicators-wrap">
-                                    <div class="indicators-item wow fadeInUp">
-                                        <div class="text-body-1 dot-before indicators-title">Projects Delivered</div>
-                                        <div class="wg-counter style-1">
-                                            <div class="flex align-items-center justify-content-end">
-                                                <div class="odometer text-display-2" data-number="15">0</div>
-                                                <span class="sub-odo text-display-2">+</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="indicators-item type-1 wow fadeInUp" data-wow-delay="0.1s">
-                                        <div class="text-body-1 dot-before indicators-title">Client Satisfaction</div>
-                                        <div class="wg-counter style-1">
-                                            <div class="flex align-items-center justify-content-end">
-                                                <div class="odometer text-display-2" data-number="98">10</div>
-                                                <span class="sub-odo text-display-2">%</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="indicators-item type-1 wow fadeInUp" data-wow-delay="0.2s">
-                                        <div class="text-body-1 dot-before indicators-title">Years of Experience</div>
-                                        <div class="wg-counter style-1">
-                                            <div class="flex align-items-center justify-content-end">
-                                                <div class="odometer text-display-2" data-number="5">1</div>
-                                                <span class="sub-odo text-display-2">+</span>
-                                            </div>
-                                        </div>
+                    <!-- Floating 3D Astrolabe Monolith Portrait -->
+                    <div class="sp-monolith-stage">
+                        <div class="sp-astrolabe" aria-hidden="true"></div>
+                        <div class="sp-astrolabe sp-astrolabe--2" aria-hidden="true"></div>
+                        <div class="sp-monolith" id="sp-monolith">
+                            <div class="sp-monolith-inner">
+                                <img class="photo" src="asset/images/avatar/Mihir Rana.png" alt="Mihir Rana">
+                                <div class="sp-monolith-shade" aria-hidden="true"></div>
+                                <div class="sp-monolith-hud">
+                                    <img class="sp-monolith-sig sp-sig" src="asset/images/section/Mihir Rana Signature.png.png" alt="Mihir Rana Signature">
+                                    <div class="sp-socials">
+                                        <a class="sp-social" href="https://www.linkedin.com/in/mihir-rana-024016186/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+                                        <a class="sp-social" href="https://www.instagram.com/rmihirrrrr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                                        <a class="sp-social" href="https://www.facebook.com/mihir.rana.779" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </section>
-            <!-- /section-hero -->
-            <!-- wrapper-content -->
-            <div class="wrapper-content relative overflow-hidden">
-                <!-- section-experiences -->
-                <section class="section-experiences" id="experience">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="text-body-2 dot-before subtitle">Experience</div>
-                                <h2 class="desc text-color-change text-tab">
-                                    <span></span>Years of building scalable, reliable, and intelligent web & mobile
-                                    solutions across industries
-                                </h2>
-                                <div class="experiences-wrap">
-                                    <div class="item scrolling-effect effectLeft">
-                                        <div class="sub-heading text">Freelance / Contract</div>
-                                        <div class="job-title">
-                                            <h6 class="title">Senior IT Developer · Product to Production</h6>
-                                            <div class="text-body-2 time-line type-tags">Since 2021</div>
-                                        </div>
-                                    </div>
-                                    <div class="item scrolling-effect effectLeft">
-                                        <div class="sub-heading text">SaaS Startups & Agencies</div>
-                                        <div class="job-title">
-                                            <h6 class="title">Lead Developer · I help teams ship reliable SaaS</h6>
-                                            <div class="text-body-2 time-line type-tags">Since 2021</div>
-                                        </div>
-                                    </div>
-                                    <div class="item scrolling-effect effectLeft">
-                                        <div class="sub-heading text">AI & Automation Projects</div>
-                                        <div class="job-title">
-                                            <h6 class="title">OpenAI · I add AI that actually helps users & teams</h6>
-                                            <div class="text-body-2 time-line type-tags">Since 2024</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
+                <!-- Floating KPI Cubes -->
+                <div class="sp-kpi-row">
+                    <div class="sp-glass sp-kpi" data-fly>
+                        <div class="sp-kpi-num"><span data-counter="24">24</span>+</div>
+                        <div class="sp-kpi-label">Projects Delivered</div>
                     </div>
-                </section>
-                <!-- /section-experiences -->
-                <!-- section-selected-works -->
-                <section class="section-selected-works" id="works">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="banner-slider">
-                                    <div class="text-container scroll-banners effect-right">
-                                        <span class="banner-text text-display-2 fw-medium">Recent Work</span>
-                                        <span class="banner-img"><span class="dot-circle"></span></span>
-                                        <span class="banner-text text-display-2 fw-medium">Recent Work</span>
-                                        <span class="banner-img"><span class="dot-circle"></span></span>
-                                        <span class="banner-text text-display-2 fw-medium">Recent Work</span>
-                                        <span class="banner-img"><span class="dot-circle"></span></span>
-                                        <span class="banner-text text-display-2 fw-medium">Recent Work</span>
-                                        <span class="banner-img"><span class="dot-circle"></span></span>
-                                        <span class="banner-text text-display-2 fw-medium">Recent Work</span>
-                                        <span class="banner-img"><span class="dot-circle"></span></span>
-                                        <span class="banner-text text-display-2 fw-medium">Recent Work</span>
-                                        <span class="banner-img"><span class="dot-circle"></span></span>
-                                    </div>
-                                </div>
-                                <div class="works-wrap">
-                                    <div class="works-item scrolling-effect effectLeft">
-                                        <a class="image" href="asset/images/section/Kaseya Logo.svg"
-                                            data-lightbox="example-1">
-                                            <img class="lazyload" src="asset/images/section/Kaseya Logo.svg"
-                                                data-src="asset/images/section/Kaseya Logo.svg" alt="">
-                                        </a>
-                                        <div class="content">
-                                            <div class="infor">
-                                                <div class="sub-heading sub">Large Scale Data Migration Tool</div>
-                                                <h3 class="title">
-                                                    <a href="#">KaseyaTools · Enterprise Data Processing Engine &
-                                                        Migration Tool</a>
-                                                </h3>
-                                                <a href="#" class="link date text-body-2 type-tags">Since 2024</a>
-                                            </div>
-                                            <a href="#" class="btn-links">
-                                                <i class="icon icon-arrow-top-right"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="works-item scrolling-effect effectLeft">
-                                        <a class="image" href="asset/images/section/swecash-logo.svg"
-                                            data-lightbox="example-1">
-                                            <img class="lazyload" src="asset/images/section/swecash-logo.svg"
-                                                data-src="asset/images/section/swecash-logo.svg" alt="">
-                                        </a>
-                                        <div class="content">
-                                            <div class="infor">
-                                                <div class="sub-heading sub">Enterprise File Storage</div>
-                                                <h3 class="title">
-                                                    <a href="#">SweCash · Beautiful, detailed financial reporting &
-                                                        business insights</a>
-                                                </h3>
-                                                <a href="#" class="link date text-body-2 type-tags">Since 2022</a>
-                                            </div>
-                                            <a href="#" class="btn-links">
-                                                <i class="icon icon-arrow-top-right"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                    <div class="works-item scrolling-effect effectLeft">
-                                        <a class="image" href="asset/images/section/astro-resumes-logo.svg"
-                                            data-lightbox="example-1">
-                                            <img class="lazyload" src="asset/images/section/astro-resumes-logo.svg"
-                                                data-src="asset/images/section/astro-resumes-logo.svg" alt="">
-                                        </a>
-                                        <div class="content">
-                                            <div class="infor">
-                                                <div class="sub-heading sub">EdTech Marketplace</div>
-                                                <h3 class="title">
-                                                    <a href="#">AstroResumes · Expert Resume Builder & Career Growth
-                                                        Platform</a>
-                                                </h3>
-                                                <a href="#" class="link date text-body-2 type-tags">2023 - 2024</a>
-                                            </div>
-                                            <a href="#" class="btn-links">
-                                                <i class="icon icon-arrow-top-right"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="sp-glass sp-kpi" data-fly>
+                        <div class="sp-kpi-num"><span data-counter="98">98</span>%</div>
+                        <div class="sp-kpi-label">Client Satisfaction</div>
                     </div>
-                </section>
-                <div class="box-gradient1 img_bg-1"></div>
-                <!-- /section-selected-works -->
-                <!-- section-services -->
-                <div class="section-services" id="services">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="section-services-inner">
-                                    <div class="text-body-2 dot-before subtitle">My Services</div>
-                                    <div class="services-wrap accordion-wrap" id="accordion-services">
-                                        <div class="item active accordion-item" data-bs-toggle="collapse" role="button"
-                                            data-bs-target="#collapse-services-1" aria-expanded="true"
-                                            aria-controls="collapse-services-1">
-                                            <div class="heading accordion-head">
-                                                <div class="icon">
-                                                    <i class="icon-pen-nib-solid"></i>
-                                                </div>
-                                                <div class="text-display-2 title fw-medium">
-                                                    <div class="split-text effect-right">Product Engineering</div>
-                                                    <span class="text-body-1">(01)</span>
-                                                </div>
-                                            </div>
-                                            <div id="collapse-services-1" class="accordion-collapse collapse show"
-                                                data-bs-parent="#accordion-services">
-                                                <div class="list-text">
-                                                    <div class="text sub-heading">API & microservices architecture</div>
-                                                    <div class="text sub-heading">Realtime systems & WebSocket
-                                                        integrations</div>
-                                                    <div class="text sub-heading">Multitenant SaaS design & CI/CD</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="item collapsed accordion-item" data-bs-toggle="collapse"
-                                            role="button" data-bs-target="#collapse-services-2" aria-expanded="true"
-                                            aria-controls="collapse-services-2">
-                                            <div class="heading accordion-head">
-                                                <div class="icon">
-                                                    <i class="icon-ribbon-solid"></i>
-                                                </div>
-                                                <div class="text-display-2 title fw-medium">
-                                                    <div class="split-text effect-right">Backend & Cloud Ops</div>
-                                                    <span class="text-body-1">(02)</span>
-                                                </div>
-                                            </div>
-                                            <div id="collapse-services-2" class="accordion-collapse collapse"
-                                                data-bs-parent="#accordion-services">
-                                                <div class="list-text">
-                                                    <div class="text sub-heading">Scalable backends (Laravel · Node ·
-                                                        Python · .NET)</div>
-                                                    <div class="text sub-heading">CI/CD pipelines & migrations</div>
-                                                    <div class="text sub-heading">Cloud deployment, monitoring & cost
-                                                        controls</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="item collapsed accordion-item" data-bs-toggle="collapse"
-                                            role="button" data-bs-target="#collapse-services-3" aria-expanded="true"
-                                            aria-controls="collapse-services-3">
-                                            <div class="heading accordion-head">
-                                                <div class="icon">
-                                                    <i class="icon-crop-alt-solid"></i>
-                                                </div>
-                                                <div class="text-display-2 title fw-medium">
-                                                    <div class="split-text effect-right">AI & Automation</div>
-                                                    <span class="text-body-1">(03)</span>
-                                                </div>
-                                            </div>
-                                            <div id="collapse-services-3" class="accordion-collapse collapse"
-                                                data-bs-parent="#accordion-services">
-                                                <div class="list-text">
-                                                    <div class="text sub-heading">OpenAI integrations — chat,
-                                                        summarization, triggers</div>
-                                                    <div class="text sub-heading">Prompt engineering, safety & cost
-                                                        controls</div>
-                                                    <div class="text sub-heading">Automations & intelligent workflows
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="item collapsed accordion-item" data-bs-toggle="collapse"
-                                            role="button" data-bs-target="#collapse-services-4" aria-expanded="true"
-                                            aria-controls="collapse-services-4">
-                                            <div class="heading accordion-head">
-                                                <div class="icon">
-                                                    <i class="icon-chess-knight-solid"></i>
-                                                </div>
-                                                <div class="text-display-2 title fw-medium">
-                                                    <div class="split-text effect-right">Mobile & Marketplaces</div>
-                                                    <span class="text-body-1">(04)</span>
-                                                </div>
-                                            </div>
-                                            <div id="collapse-services-4" class="accordion-collapse collapse"
-                                                data-bs-parent="#accordion-services">
-                                                <div class="list-text">
-                                                    <div class="text sub-heading">Cross-platform & native apps (Flutter
-                                                        · React Native · Android/iOS)</div>
-                                                    <div class="text sub-heading">Booking, chat & secure payment flows
-                                                    </div>
-                                                    <div class="text sub-heading">Real-time notifications & in-app
-                                                        messaging</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="more-infor">
-                                        <div class="worldwide text-body-2">
-                                            <i class="icon icon-global"></i>
-                                            Remotely Available<span>Worldwide</span>
-                                        </div>
-                                        <a class="text-body-1 link" href="#contact">
-                                            Contact me
-                                            <i class="icon icon-arrow-top-right"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="box-gradient1 img_bg-2"></div>
-                <!-- /section-services -->
-                <!-- section-tech-stack -->
-                <section class="section-tech-stack">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="text-display-2 fw-medium heading split-text effect-right">Tech Stack</div>
-                                <div class="swiper slider-tech-stack">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">NextJS</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/NextJS Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Server-side rendering full-stack React for
-                                                    SEO-friendly apps</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">ReactJS</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/ReactJS Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Component-driven UIs, state management &
-                                                    reusable design systems</div>
-                                            </div>
-                                        </div>
-                                        <!-- <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">AngularJS</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/AngularJS Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Structured SPA architecture for large apps
-                                                </div>
-                                            </div>
-                                        </div> -->
-                                        <!-- <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Django</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Django Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Batteries-included Python web framework with
-                                                    ORM and auth</div>
-                                            </div>
-                                        </div> -->
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Laravel</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Laravel Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Modern PHP APIs, background Jobs & queues and
-                                                    rapid backend development</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Wordpress</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/wordpress.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Powerful CMS platform for dynamic websites,
-                                                    custom themes, plugins, and seamless content management
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">NodeJS</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/NodeJS Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Event-driven JS servers, non-blocking I/O &
-                                                    real-time services</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Python</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Python Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Scripting, automation, data processing &
-                                                    backend services</div>
-                                            </div>
-                                        </div>
-                                        <!-- <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">.NET Core</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Dotnet Core Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Cross-platform APIs & high-performance
-                                                    enterprise-grade microservices</div>
-                                            </div>
-                                        </div> -->
-                                        <!-- <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Flutter</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Flutter Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Fast cross-platform & single-codebase mobile
-                                                    apps with native feel</div>
-                                            </div>
-                                        </div> -->
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">React Native</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/React Native Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">JS-based native mobile apps & shared UI code
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Android</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Android Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Native Android apps using Kotlin, modern
-                                                    architecture & Jetpack</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">IOS</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Swift Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Native iOS development with Swift,
-                                                    UIKit/SwiftUI and best practices</div>
-                                            </div>
-                                        </div> -->
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">MySQL</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/MySQL Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">ACID-compliant relational storage, replication
-                                                    & tuning</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">PostgreSQL</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/PostgreSQL Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Advanced SQL, extensions, indexing and analytic
-                                                    capabilities</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">MongoDB</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/MongoDB Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Flexible document DB for rapid iteration</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">OpenAI API</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/OpenAI Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Generative models for chat, summarization and
-                                                    workflows automation</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">REST APIs</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/REST API Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Well-scoped & versioned REST endpoints and
-                                                    secure authentication</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">WebSockets</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/WebSocket Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Low-latency bi-directional channels for
-                                                    real-time communication & events</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Docker</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Docker Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Containerized builds for reproducible
-                                                    environments</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Kubernetes</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Kubernetes Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Container orchestration, scaling, rolling
-                                                    updates & service mesh</div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">AWS</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/AWS Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Scalable cloud infra, managed services and
-                                                    operational tooling</div>
-                                            </div>
-                                        </div>
-                                        <!-- <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">GCP</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/GCP Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Cloud platform for data, ML, and app hosting
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">Azure</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/Azure Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Enterprise cloud, hybrid & managed services
-                                                </div>
-                                            </div>
-                                        </div> -->
-                                        <div class="swiper-slide">
-                                            <div class="tech-stack-item">
-                                                <h3 class="fw-medium title">DigitalOcean</h3>
-                                                <div class="image">
-                                                    <img src="asset/images/section/DigitalOcean Logo.svg" alt="">
-                                                </div>
-                                                <div class="text-body-1">Simple VPS & managed apps for cost-effective
-                                                    hosting</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-pagination pagination-tech-stack"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- /section-tech-stack -->
-                <!-- section-testimonial -->
-                <section class="section-testimonial" id="testimonial">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="section-testimonial-inner">
-                                    <div class="text-body-2 dot-before subtitle fw-medium">Testimonial</div>
-                                    <div class="testimonial-wrap">
-                                        <div class="swiper slider-testimonial">
-                                            <div class="swiper-wrapper">
-                                                <div class="swiper-slide">
-                                                    <h3 class="fw-medium text">"Mihir transformed our complex data
-                                                        migration into a seamless automated system, saving hundreds of
-                                                        manual hours while maintaining 99.9% uptime and intelligent AI
-                                                        workflows."</h3>
-                                                </div>
-                                                <div class="swiper-slide">
-                                                    <h3 class="fw-medium text">"Working with Mihir was like having an
-                                                        entire tech team in one person. He built our full-stack SaaS
-                                                        platform with robust CI/CD pipelines and exceptional scalable
-                                                        code."</h3>
-                                                </div>
-                                                <div class="swiper-slide">
-                                                    <h3 class="fw-medium text">"As a startup founder, Mihir exceeded
-                                                        expectations—delivering our Flutter mobile app, Laravel backend,
-                                                        and AWS deployment with a product mindset that anticipated our
-                                                        needs."</h3>
-                                                </div>
-                                                <div class="box-nav style-2">
-                                                    <div class="nav-sw navigation-prev-testimonial">
-                                                        <span class="icon icon-angle-left-solid"></span>
-                                                    </div>
-                                                    <div class="swiper-pagination pagination-testimonial"></div>
-                                                    <div class="nav-sw navigation-next-testimonial">
-                                                        <span class="icon icon-angle-right-solid"></span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- <div class="customer-wrap">
-                                            <div class="swiper slider-customer">
-                                                <div class="swiper-wrapper">
-                                                    <div class="swiper-slide">
-                                                        <div class="customer-info">
-                                                            <div class="image">
-                                                                <img class="lazyload"
-                                                                    src="asset/images/avatar/avatar-2.jpg"
-                                                                    data-src="asset/images/avatar/avatar-2.jpg" alt="">
-                                                            </div>
-                                                            <div class="content">
-                                                                <h6 class="name fw-medium">
-                                                                    <a href="#" class="link">Lewis Jones</a>
-                                                                </h6>
-                                                                <div class="text-body-2 info">Ceo of Avade Inc</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <div class="customer-info">
-                                                            <div class="image">
-                                                                <img class="lazyload"
-                                                                    src="asset/images/avatar/avatar-3.jpg"
-                                                                    data-src="asset/images/avatar/avatar-3.jpg" alt="">
-                                                            </div>
-                                                            <div class="content">
-                                                                <h6 class="name fw-medium">
-                                                                    <a href="#" class="link">jayden</a>
-                                                                </h6>
-                                                                <div class="text-body-2 info">Ceo of Avade Inc</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="swiper-slide">
-                                                        <div class="customer-info">
-                                                            <div class="image">
-                                                                <img class="lazyload"
-                                                                    src="asset/images/avatar/avatar-4.jpg"
-                                                                    data-src="asset/images/avatar/avatar-4.jpg" alt="">
-                                                            </div>
-                                                            <div class="content">
-                                                                <h6 class="name fw-medium">
-                                                                    <a href="#" class="link">Musk</a>
-                                                                </h6>
-                                                                <div class="text-body-2 info">Ceo of Avade Inc</div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div> -->
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                </section>
-                <!-- /section-testimonial -->
-                <!-- section-partners -->
-                <section class="section-partners" id="partners">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="text-body-2 dot-before subtitle">Clients</div>
-                                <h2 class="desc text-color-change text-tab">
-                                    <span></span>Trusted by startups and enterprises to deliver scalable, intelligent
-                                    solutions that drive business growth and innovation
-                                </h2>
-                                <div class="swiper slider-partners swiper-auto">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <div class="partners-item">
-                                                <img src="asset/images/section/Kaseya Logo.svg" height="150px"
-                                                    width="150px" alt="Kaseya">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="partners-item">
-                                                <img src="asset/images/section/swecash-logo.svg" height="150px"
-                                                    width="150px" alt="SweCash">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="partners-item">
-                                                <img src="asset/images/section/astro-resumes-logo.svg" height="150px"
-                                                    width="150px" alt="AstroResumes">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="partners-item">
-                                                <img src="asset/images/section/logo.svg" height="150px" width="150px"
-                                                    alt="">
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="partners-item">
-                                                <img src="asset/images/section/vardaan_logo.svg" height="150px"
-                                                    width="300px" alt="">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- /section-partners -->
-                <!-- section-process -->
-                <section class="section-process">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="text-display-2 fw-medium heading split-text effect-right">Development
-                                    Process</div>
-                                <div class="swiper slider-process swiper-auto">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <div class="process-item">
-                                                <div class="content">
-                                                    <div class="step text-body-2 fw-medium dot-before type-tags">Step 1
-                                                     </div>
-                                                    <div class="wrap">
-                                                         <h2 class="fw-medium title">Discovery & <br>Architecture</h2>
-                                                         <div class="text-body-2 fw-medium text">Analyze requirements,
-                                                             plan tech stack, and design scalable system architecture
-                                                             with API specifications</div>
-                                                    </div>
-                                                </div>
-                                                <div class="image">
-                                                    <img class="lazyload" src="asset/images/section/step1.svg" data-src="asset/images/section/step1.svg" alt="Discovery & Architecture" style="width: 75px; height: 75px; object-fit: contain;">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="process-item">
-                                                <div class="content">
-                                                    <div class="step text-body-2 fw-medium dot-before type-tags">Step 2
-                                                     </div>
-                                                    <div class="wrap">
-                                                         <h2 class="fw-medium title">Development & <br>Integration</h2>
-                                                         <div class="text-body-2 fw-medium text">Build backend APIs,
-                                                             frontend interfaces, and integrate AI features with
-                                                             real-time functionality</div>
-                                                    </div>
-                                                </div>
-                                                <div class="image">
-                                                    <img class="lazyload" src="asset/images/section/step2.svg" data-src="asset/images/section/step2.svg" alt="Development & Integration" style="width: 75px; height: 50px; object-fit: contain;">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="process-item">
-                                                <div class="content">
-                                                    <div class="step text-body-2 fw-medium dot-before type-tags">Step 3
-                                                     </div>
-                                                    <div class="wrap">
-                                                         <h2 class="fw-medium title">Testing & <br>Deployment</h2>
-                                                         <div class="text-body-2 fw-medium text">Implement CI/CD
-                                                             pipelines, cloud deployment, performance optimization, and
-                                                             security testing</div>
-                                                    </div>
-                                                </div>
-                                                <div class="image">
-                                                    <img class="lazyload" src="asset/images/section/step3.svg" data-src="asset/images/section/step3.svg" alt="Testing & Deployment" style="width: 50px; height: 75px; object-fit: contain;">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="process-item">
-                                                <div class="content">
-                                                    <div class="step text-body-2 fw-medium dot-before type-tags">Step 4
-                                                     </div>
-                                                    <div class="wrap">
-                                                         <h2 class="fw-medium title">Launch & <br>Support</h2>
-                                                         <div class="text-body-2 fw-medium text">Production launch,
-                                                             monitoring setup, documentation, and ongoing maintenance
-                                                             with performance tracking</div>
-                                                    </div>
-                                                </div>
-                                                <div class="image">
-                                                    <img class="lazyload" src="asset/images/section/step4.svg" data-src="asset/images/section/step4.svg" alt="Launch & Support" style="width: 60px; height: 75px; object-fit: contain;">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- /section-process -->
-
-                <!-- section-faqs -->
-                <section class="section-faqs" id="faqs">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="text-display-2 fw-medium heading split-text effect-right">FAQs</div>
-                                <div class="accordion-wrap" id="accordion-1">
-                                    <div class="item active accordion-item scrolling-effect effectLeft"
-                                        data-bs-toggle="collapse" role="button" data-bs-target="#collapse1"
-                                        aria-expanded="true" aria-controls="collapse1">
-                                        <h6 class="accordion-head fw-medium">
-                                            What's your typical project timeline?
-                                            <span class="icon"></span>
-                                        </h6>
-                                        <div id="collapse1" class="accordion-collapse collapse show"
-                                            data-bs-parent="#accordion-1">
-                                            <p class="text-body-2 fw-medium">
-                                                Most projects take 4-12 weeks depending on complexity. A basic MVP can
-                                                be delivered in 4-6 weeks, while full-scale applications with AI
-                                                integration typically take 8-12 weeks. I provide detailed timelines
-                                                after our initial discovery call.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="item accordion-item collapsed scrolling-effect effectLeft"
-                                        data-bs-toggle="collapse" role="button" data-bs-target="#collapse2"
-                                        aria-expanded="false" aria-controls="collapse2">
-                                        <h6 class="accordion-head fw-medium">
-                                            Do you handle both frontend and backend development?
-                                            <span class="icon"></span>
-                                        </h6>
-                                        <div id="collapse2" class="accordion-collapse collapse "
-                                            data-bs-parent="#accordion-1">
-                                            <p class="text-body-2 fw-medium">
-                                                Yes, I'm a Senior IT Developer specializing in end-to-end solutions. I
-                                                handle everything from backend APIs (Node.js, Laravel, Python) and
-                                                databases to frontend interfaces (React, Next.js) and mobile apps
-                                                (Flutter, React Native), including cloud deployment.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="item accordion-item collapsed scrolling-effect effectLeft"
-                                        data-bs-toggle="collapse" role="button" data-bs-target="#collapse3"
-                                        aria-expanded="false" aria-controls="collapse3">
-                                        <h6 class="accordion-head fw-medium">
-                                            Can you integrate AI features into existing applications?
-                                            <span class="icon"></span>
-                                        </h6>
-                                        <div id="collapse3" class="accordion-collapse collapse "
-                                            data-bs-parent="#accordion-1">
-                                            <p class="text-body-2 fw-medium">
-                                                Absolutely. I specialize in OpenAI integrations including chat systems,
-                                                automated summarization, intelligent workflows, and custom AI features.
-                                                I can enhance your existing platform with AI capabilities while ensuring
-                                                proper cost controls and safety measures.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="item accordion-item collapsed scrolling-effect effectLeft"
-                                        data-bs-toggle="collapse" role="button" data-bs-target="#collapse4"
-                                        aria-expanded="false" aria-controls="collapse4">
-                                        <h6 class="accordion-head fw-medium">
-                                            What about ongoing maintenance and support?
-                                            <span class="icon"></span>
-                                        </h6>
-                                        <div id="collapse4" class="accordion-collapse collapse "
-                                            data-bs-parent="#accordion-1">
-                                            <p class="text-body-2 fw-medium">
-                                                I offer flexible support packages including bug fixes, feature updates,
-                                                performance monitoring, and security patches. All projects include
-                                                detailed documentation and I provide knowledge transfer to your team if
-                                                needed.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <div class="item accordion-item collapsed scrolling-effect effectLeft"
-                                        data-bs-toggle="collapse" role="button" data-bs-target="#collapse5"
-                                        aria-expanded="false" aria-controls="collapse5">
-                                        <h6 class="accordion-head fw-medium">
-                                            What's your approach to scalability and performance?
-                                            <span class="icon"></span>
-                                        </h6>
-                                        <div id="collapse5" class="accordion-collapse collapse "
-                                            data-bs-parent="#accordion-1">
-                                            <p class="text-body-2 fw-medium">
-                                                I architect systems with scalability in mind from day one - using
-                                                microservices, efficient database design, caching strategies, and
-                                                cloud-native solutions. I implement CI/CD pipelines, monitoring, and
-                                                performance optimization to ensure your application grows with your user
-                                                base.
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="ask-me">
-                                    <div class="text-body-2 fw-medium text">Do you have any other questions?</div>
-                                    <a href="#contact" class="text-body-2 fw-medium link">Ask me directly</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- /section-faqs -->
-                <!-- section-contact -->
-                <section class="section-contact" id="contact">
-                    <div class="tf-container">
-                        <div class="row">
-                            <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                                <div class="section-contact-inner">
-                                    <h1 class="fw-medium heading">Contact For <br> Work</h1>
-
-                                    <!-- ✅ Update your Formspree endpoint -->
-                                    <form action="https://formspree.io/f/mvgvvvoq" method="POST" class="form-contact"
-                                        id="form-contact">
-
-                                        <fieldset class="fiel-mail">
-                                            <label class="text-xs-2">Your Email</label>
-                                            <input type="email" name="email" id="mail" placeholder="Enter your Email"
-                                                required>
-                                        </fieldset>
-
-                                        <fieldset class="fiel-phone">
-                                            <label class="text-xs-2">Your Phone</label>
-                                            <input type="text" name="phone" id="phone"
-                                                placeholder="Enter your phone number" required>
-                                        </fieldset>
-
-                                        <fieldset class="fiel-text">
-                                            <label class="text-xs-2">Message</label>
-                                            <textarea id="message" name="message" placeholder="Enter your message"
-                                                required></textarea>
-                                        </fieldset>
-
-                                        <div class="bot-btn send-wrap">
-                                            <button type="submit" class="text-body-2 fw-medium">
-                                                <span class="font-poppins flex-grow-1 text-start">Get Started</span>
-                                                <i class="icon icon-arrow-top-right"></i>
-                                            </button>
-                                        </div>
-
-                                        <p id="responseMsg" style="margin-top:10px; font-weight:600;"></p>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-                <!-- /section-contact -->
-
-            </div>
-            <!-- /wrapper-content -->
-        </div>
-        <!-- /main-content -->
-
-        <!-- footer -->
-        <footer class="tf-footer style-1">
-            <div class="tf-container">
-                <div class="row">
-                    <div class="offset-xxl-5 col-xxl-7 offset-xl-4 col-xl-7 offset-lg-2 col-lg-8">
-                        <a href="#contact" class="cta">
-                            <img class="lazyload signature" src="asset/images/section/Mihir Rana Signature.png.png"
-                                data-src="asset/images/section/Mihir Rana Signature.png.png" alt="">
-                            <!-- <div class="text-signature">Jayden</div> -->
-                            <div class="infiniteslide_wrap cta-infiniteslide style-1">
-                                <div class="infiniteslide">
-                                    <div class="marquee-child-item">
-                                        <div class="text-display-2">Book A Call</div>
-                                    </div>
-                                    <!-- <div class="marquee-child-item">
-                                        <div class="dot"></div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="text-display-2">Book A Call</div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="dot"></div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="text-display-2">Book A Call</div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="dot"></div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="text-display-2">Book A Call</div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="dot"></div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="text-display-2">Book A Call</div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="dot"></div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="text-display-2">Book A Call</div>
-                                    </div>
-                                    <div class="marquee-child-item">
-                                        <div class="dot"></div>
-                                    </div> -->
-                                </div>
-                            </div>
-                        </a>
+                    <div class="sp-glass sp-kpi" data-fly>
+                        <div class="sp-kpi-num"><span data-counter="5">5</span>+</div>
+                        <div class="sp-kpi-label">Years of Experience</div>
                     </div>
                 </div>
             </div>
-            <img src="asset/images/section/img-bg-2.png" alt="" class="map">
-            <div class="box-gradient2"></div>
+        </section>
+
+        <!-- ================================================================
+             SELECTED WORKS — TRUE 3D ROTATING CYLINDER GALLERY
+             ================================================================ -->
+        <section class="sp-section" id="works">
+            <div class="sp-container">
+                <div class="sp-cyl-header">
+                    <div>
+                        <div class="sp-eyebrow">Selected Works</div>
+                        <h2 class="sp-title">Recent Work</h2>
+                    </div>
+                    <div class="sp-cyl-controls">
+                        <button type="button" class="sp-orb-btn" id="sp-cyl-prev" aria-label="Previous project">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                        </button>
+                        <button type="button" class="sp-orb-btn" id="sp-cyl-next" aria-label="Next project">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sp-cyl-scene" id="sp-cyl-scene">
+                    <div class="sp-cyl-ring" id="sp-cyl-ring">
+                        <article class="sp-cyl-face">
+                            <div class="sp-cyl-visual sp-cyl-visual--kaseya" data-lightbox-src="asset/images/section/Kaseya Logo.svg" data-lightbox-title="KaseyaTools · Enterprise Data Processing Engine & Migration Tool" data-lightbox-theme="dark">
+                                <img src="asset/images/section/Kaseya Logo.svg" alt="Kaseya">
+                            </div>
+                            <div class="sp-cyl-body">
+                                <div>
+                                    <div class="sp-cyl-sub">Large Scale Data Migration Tool</div>
+                                    <h3 class="sp-cyl-title">KaseyaTools · Enterprise Data Processing Engine &amp; Migration Tool</h3>
+                                </div>
+                                <div class="sp-cyl-foot">
+                                    <span class="sp-date">Since 2024</span>
+                                    <a href="#contact" class="sp-orb-btn" aria-label="Contact about KaseyaTools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="sp-cyl-face">
+                            <div class="sp-cyl-visual sp-cyl-visual--swecash" data-lightbox-src="asset/images/section/swecash-logo.svg" data-lightbox-title="SweCash · Beautiful, detailed financial reporting & business insights" data-lightbox-theme="light">
+                                <img src="asset/images/section/swecash-logo.svg" alt="SweCash">
+                            </div>
+                            <div class="sp-cyl-body">
+                                <div>
+                                    <div class="sp-cyl-sub">Enterprise File Storage</div>
+                                    <h3 class="sp-cyl-title">SweCash · Beautiful, detailed financial reporting &amp; business insights</h3>
+                                </div>
+                                <div class="sp-cyl-foot">
+                                    <span class="sp-date">Since 2022</span>
+                                    <a href="#contact" class="sp-orb-btn" aria-label="Contact about SweCash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="sp-cyl-face">
+                            <div class="sp-cyl-visual sp-cyl-visual--astro" data-lightbox-src="asset/images/section/astro-resumes-logo.svg" data-lightbox-title="AstroResumes · Expert Resume Builder & Career Growth Platform" data-lightbox-theme="dark">
+                                <img src="asset/images/section/astro-resumes-logo.svg" alt="AstroResumes">
+                            </div>
+                            <div class="sp-cyl-body">
+                                <div>
+                                    <div class="sp-cyl-sub">EdTech Marketplace</div>
+                                    <h3 class="sp-cyl-title">AstroResumes · Expert Resume Builder &amp; Career Growth Platform</h3>
+                                </div>
+                                <div class="sp-cyl-foot">
+                                    <span class="sp-date">2023 - 2024</span>
+                                    <a href="#contact" class="sp-orb-btn" aria-label="Contact about AstroResumes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+                <div class="sp-cyl-hint">Drag 3D gallery or use arrows to spin</div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TECH STACK — INTERACTIVE 3D DRAGGABLE FIBONACCI GLOBE (17 LOGOS)
+             ================================================================ -->
+        <section class="sp-section" id="tech-stack">
+            <div class="sp-container">
+                <div class="sp-eyebrow">Interactive 3D Sphere</div>
+                <h2 class="sp-title">Tech Stack</h2>
+
+                <div class="sp-globe-layout">
+                    <div class="sp-globe-wrap" id="sp-globe-wrap" aria-label="Interactive 3D Tech Stack Globe">
+                        <div class="sp-globe-core" aria-hidden="true"></div>
+                        <div class="sp-globe-ring" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="sp-glass sp-globe-hud" data-fly>
+                        <div class="sp-globe-hud-top">
+                            <div class="sp-globe-hud-icon" id="sp-hud-icon-wrap">
+                                <img id="sp-hud-icon" src="asset/images/section/NextJS Logo.svg" alt="NextJS">
+                            </div>
+                            <h3 class="sp-globe-hud-name" id="sp-hud-name">NextJS</h3>
+                        </div>
+                        <p class="sp-globe-hud-desc" id="sp-hud-desc">Server-side rendering full-stack React for SEO-friendly apps</p>
+                        <div class="sp-tech-pills" id="sp-tech-pills"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             EXPERIENCE
+             ================================================================ -->
+        <section class="sp-section" id="experience">
+            <div class="sp-container">
+                <div class="sp-eyebrow">Experience</div>
+                <h2 class="sp-title" style="max-width: 24ch; font-size: clamp(1.85rem, 3.6vw, 3.1rem);">
+                    Years of building scalable, reliable, and intelligent web &amp; mobile solutions across industries
+                </h2>
+
+                <div class="sp-grid-3">
+                    <article class="sp-glass sp-exp-card" data-fly>
+                        <div>
+                            <div class="sp-exp-org">Freelance / Contract</div>
+                            <h6 class="sp-exp-role">Senior IT Developer · Product to Production</h6>
+                        </div>
+                        <span class="sp-date" style="width: fit-content;">Since 2021</span>
+                    </article>
+                    <article class="sp-glass sp-exp-card" data-fly>
+                        <div>
+                            <div class="sp-exp-org">SaaS Startups &amp; Agencies</div>
+                            <h6 class="sp-exp-role">Lead Developer · I help teams ship reliable SaaS</h6>
+                        </div>
+                        <span class="sp-date" style="width: fit-content;">Since 2021</span>
+                    </article>
+                    <article class="sp-glass sp-exp-card" data-fly>
+                        <div>
+                            <div class="sp-exp-org">AI &amp; Automation Projects</div>
+                            <h6 class="sp-exp-role">OpenAI · I add AI that actually helps users &amp; teams</h6>
+                        </div>
+                        <span class="sp-date" style="width: fit-content;">Since 2024</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             SERVICES
+             ================================================================ -->
+        <section class="sp-section" id="services">
+            <div class="sp-container">
+                <div class="sp-eyebrow">My Services</div>
+                <h2 class="sp-title">Services</h2>
+
+                <div class="sp-grid-2">
+                    <article class="sp-glass sp-srv-card" data-fly>
+                        <span class="sp-srv-num">(01)</span>
+                        <h3 class="sp-srv-title">Product Engineering</h3>
+                        <div class="sp-srv-item">API &amp; microservices architecture</div>
+                        <div class="sp-srv-item">Realtime systems &amp; WebSocket integrations</div>
+                        <div class="sp-srv-item">Multitenant SaaS design &amp; CI/CD</div>
+                    </article>
+                    <article class="sp-glass sp-srv-card" data-fly>
+                        <span class="sp-srv-num">(02)</span>
+                        <h3 class="sp-srv-title">Backend &amp; Cloud Ops</h3>
+                        <div class="sp-srv-item">Scalable backends (Laravel · Node · Python · .NET)</div>
+                        <div class="sp-srv-item">CI/CD pipelines &amp; migrations</div>
+                        <div class="sp-srv-item">Cloud deployment, monitoring &amp; cost controls</div>
+                    </article>
+                    <article class="sp-glass sp-srv-card" data-fly>
+                        <span class="sp-srv-num">(03)</span>
+                        <h3 class="sp-srv-title">AI &amp; Automation</h3>
+                        <div class="sp-srv-item">OpenAI integrations — chat, summarization, triggers</div>
+                        <div class="sp-srv-item">Prompt engineering, safety &amp; cost controls</div>
+                        <div class="sp-srv-item">Automations &amp; intelligent workflows</div>
+                    </article>
+                    <article class="sp-glass sp-srv-card" data-fly>
+                        <span class="sp-srv-num">(04)</span>
+                        <h3 class="sp-srv-title">Mobile &amp; Marketplaces</h3>
+                        <div class="sp-srv-item">Cross-platform &amp; native apps (Flutter · React Native · Android/iOS)</div>
+                        <div class="sp-srv-item">Booking, chat &amp; secure payment flows</div>
+                        <div class="sp-srv-item">Real-time notifications &amp; in-app messaging</div>
+                    </article>
+                </div>
+
+                <div class="sp-glass sp-avail-bar" data-fly>
+                    <div style="display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-size:1.05rem;">
+                        <span class="sp-pulse" aria-hidden="true"></span>
+                        <span>Remotely Available <strong style="color:var(--gold);">Worldwide</strong></span>
+                    </div>
+                    <a href="#contact" class="sp-btn sp-btn--gold"><span>Contact me</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TESTIMONIAL
+             ================================================================ -->
+        <section class="sp-section" id="testimonial">
+            <div class="sp-container">
+                <div class="sp-eyebrow">Testimonial</div>
+                <div class="sp-glass sp-quote-box" id="sp-quote-box" data-fly>
+                    <div class="sp-quote-vp">
+                        <div class="sp-quote-sl is-active"><blockquote class="sp-quote-txt">"Mihir transformed our complex data migration into a seamless automated system, saving hundreds of manual hours while maintaining 99.9% uptime and intelligent AI workflows."</blockquote></div>
+                        <div class="sp-quote-sl"><blockquote class="sp-quote-txt">"Working with Mihir was like having an entire tech team in one person. He built our full-stack SaaS platform with robust CI/CD pipelines and exceptional scalable code."</blockquote></div>
+                        <div class="sp-quote-sl"><blockquote class="sp-quote-txt">"As a startup founder, Mihir exceeded expectations—delivering our Flutter mobile app, Laravel backend, and AWS deployment with a product mindset that anticipated our needs."</blockquote></div>
+                    </div>
+                    <div class="sp-quote-ctrl">
+                        <div class="sp-q-dots">
+                            <button type="button" class="sp-q-dot is-active" aria-label="Testimonial 1"><span></span></button>
+                            <button type="button" class="sp-q-dot" aria-label="Testimonial 2"><span></span></button>
+                            <button type="button" class="sp-q-dot" aria-label="Testimonial 3"><span></span></button>
+                        </div>
+                        <div style="display:flex;gap:10px;">
+                            <button type="button" class="sp-orb-btn" id="sp-q-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+                            <button type="button" class="sp-orb-btn" id="sp-q-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             CLIENTS
+             ================================================================ -->
+        <section class="sp-section" id="partners">
+            <div class="sp-container">
+                <div class="sp-eyebrow">Clients</div>
+                <h2 class="sp-title" style="max-width: 26ch; font-size: clamp(1.7rem, 3.2vw, 2.7rem);">
+                    Trusted by startups and enterprises to deliver scalable, intelligent solutions that drive business growth and innovation
+                </h2>
+                <div class="sp-grid-5">
+                    <div class="sp-glass sp-client" data-fly><img src="asset/images/section/Kaseya Logo.svg" alt="Kaseya" loading="lazy"></div>
+                    <div class="sp-glass sp-client light" data-fly><img src="asset/images/section/swecash-logo.svg" alt="SweCash" loading="lazy"></div>
+                    <div class="sp-glass sp-client" data-fly><img src="asset/images/section/astro-resumes-logo.svg" alt="AstroResumes" loading="lazy"></div>
+                    <div class="sp-glass sp-client light" data-fly><img src="asset/images/section/logo.svg" alt="" loading="lazy"></div>
+                    <div class="sp-glass sp-client light" data-fly><img src="asset/images/section/vardaan_logo.svg" alt="" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             PROCESS
+             ================================================================ -->
+        <section class="sp-section" id="process">
+            <div class="sp-container">
+                <h2 class="sp-title">Development Process</h2>
+                <div class="sp-grid-4">
+                    <article class="sp-glass sp-proc" data-fly>
+                        <div style="display:flex;align-items:center;justify-content:space-between;"><span class="sp-date">Step 1</span><div class="sp-proc-ico"><img src="asset/images/section/step1.svg" alt="Discovery & Architecture" loading="lazy"></div></div>
+                        <div><h3 class="sp-proc-title">Discovery &amp; <br>Architecture</h3><p class="sp-proc-txt">Analyze requirements, plan tech stack, and design scalable system architecture with API specifications</p></div>
+                    </article>
+                    <article class="sp-glass sp-proc" data-fly>
+                        <div style="display:flex;align-items:center;justify-content:space-between;"><span class="sp-date">Step 2</span><div class="sp-proc-ico"><img src="asset/images/section/step2.svg" alt="Development & Integration" loading="lazy"></div></div>
+                        <div><h3 class="sp-proc-title">Development &amp; <br>Integration</h3><p class="sp-proc-txt">Build backend APIs, frontend interfaces, and integrate AI features with real-time functionality</p></div>
+                    </article>
+                    <article class="sp-glass sp-proc" data-fly>
+                        <div style="display:flex;align-items:center;justify-content:space-between;"><span class="sp-date">Step 3</span><div class="sp-proc-ico"><img src="asset/images/section/step3.svg" alt="Testing & Deployment" loading="lazy"></div></div>
+                        <div><h3 class="sp-proc-title">Testing &amp; <br>Deployment</h3><p class="sp-proc-txt">Implement CI/CD pipelines, cloud deployment, performance optimization, and security testing</p></div>
+                    </article>
+                    <article class="sp-glass sp-proc" data-fly>
+                        <div style="display:flex;align-items:center;justify-content:space-between;"><span class="sp-date">Step 4</span><div class="sp-proc-ico"><img src="asset/images/section/step4.svg" alt="Launch & Support" loading="lazy"></div></div>
+                        <div><h3 class="sp-proc-title">Launch &amp; <br>Support</h3><p class="sp-proc-txt">Production launch, monitoring setup, documentation, and ongoing maintenance with performance tracking</p></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             FAQS
+             ================================================================ -->
+        <section class="sp-section" id="faqs">
+            <div class="sp-container">
+                <div class="sp-faq-wrap">
+                    <div data-fly>
+                        <h2 class="sp-title">FAQs</h2>
+                        <div class="sp-glass" style="padding: 26px; margin-top: 22px; display:flex; flex-direction:column; gap:14px;">
+                            <p style="color:var(--ink-soft);">Do you have any other questions?</p>
+                            <a href="#contact" class="sp-btn sp-btn--gold" style="width:fit-content;">Ask me directly</a>
+                        </div>
+                    </div>
+                    <div class="sp-faq-list">
+                        <div class="sp-glass sp-faq-item is-open"><button type="button" class="sp-faq-btn" aria-expanded="true"><span>What's your typical project timeline?</span><span class="sp-faq-plus">+</span></button><div class="sp-faq-panel"><div class="sp-faq-inner"><p class="sp-faq-ans">Most projects take 4-12 weeks depending on complexity. A basic MVP can be delivered in 4-6 weeks, while full-scale applications with AI integration typically take 8-12 weeks. I provide detailed timelines after our initial discovery call.</p></div></div></div>
+                        <div class="sp-glass sp-faq-item"><button type="button" class="sp-faq-btn" aria-expanded="false"><span>Do you handle both frontend and backend development?</span><span class="sp-faq-plus">+</span></button><div class="sp-faq-panel"><div class="sp-faq-inner"><p class="sp-faq-ans">Yes, I'm a Senior IT Developer specializing in end-to-end solutions. I handle everything from backend APIs (Node.js, Laravel, Python) and databases to frontend interfaces (React, Next.js) and mobile apps (Flutter, React Native), including cloud deployment.</p></div></div></div>
+                        <div class="sp-glass sp-faq-item"><button type="button" class="sp-faq-btn" aria-expanded="false"><span>Can you integrate AI features into existing applications?</span><span class="sp-faq-plus">+</span></button><div class="sp-faq-panel"><div class="sp-faq-inner"><p class="sp-faq-ans">Absolutely. I specialize in OpenAI integrations including chat systems, automated summarization, intelligent workflows, and custom AI features. I can enhance your existing platform with AI capabilities while ensuring proper cost controls and safety measures.</p></div></div></div>
+                        <div class="sp-glass sp-faq-item"><button type="button" class="sp-faq-btn" aria-expanded="false"><span>What about ongoing maintenance and support?</span><span class="sp-faq-plus">+</span></button><div class="sp-faq-panel"><div class="sp-faq-inner"><p class="sp-faq-ans">I offer flexible support packages including bug fixes, feature updates, performance monitoring, and security patches. All projects include detailed documentation and I provide knowledge transfer to your team if needed.</p></div></div></div>
+                        <div class="sp-glass sp-faq-item"><button type="button" class="sp-faq-btn" aria-expanded="false"><span>What's your approach to scalability and performance?</span><span class="sp-faq-plus">+</span></button><div class="sp-faq-panel"><div class="sp-faq-inner"><p class="sp-faq-ans">I architect systems with scalability in mind from day one - using microservices, efficient database design, caching strategies, and cloud-native solutions. I implement CI/CD pipelines, monitoring, and performance optimization to ensure your application grows with your user base.</p></div></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             CONTACT
+             ================================================================ -->
+        <section class="sp-section" id="contact">
+            <div class="sp-container">
+                <div class="sp-contact-grid">
+                    <div class="sp-glass sp-contact-box" data-fly>
+                        <h2 class="sp-title">Contact For <br>Work</h2>
+                        <div style="display:flex;flex-direction:column;gap:18px;">
+                            <a href="mailto:mihirjariwala399@gmail.com" style="font-family:var(--font-head);font-size:1.22rem;font-weight:700;color:var(--gold);word-break:break-all;">mihirjariwala399@gmail.com</a>
+                            <div class="sp-socials">
+                                <a class="sp-social" href="https://www.linkedin.com/in/mihir-rana-024016186/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+                                <a class="sp-social" href="https://www.instagram.com/rmihirrrrr/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                                <a class="sp-social" href="https://www.facebook.com/mihir.rana.779" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sp-glass sp-contact-box" data-fly>
+                        <form action="https://formspree.io/f/mvgvvvoq" method="POST" class="sp-form" id="form-contact">
+                            <div class="sp-row2">
+                                <fieldset class="sp-field"><label class="sp-lbl" for="mail">Your Email</label><input class="sp-in" type="email" name="email" id="mail" placeholder="Enter your Email" required></fieldset>
+                                <fieldset class="sp-field"><label class="sp-lbl" for="phone">Your Phone</label><input class="sp-in" type="text" name="phone" id="phone" placeholder="Enter your phone number" required></fieldset>
+                            </div>
+                            <fieldset class="sp-field"><label class="sp-lbl" for="message">Message</label><textarea class="sp-ta" id="message" name="message" placeholder="Enter your message" required></textarea></fieldset>
+                            <button type="submit" class="sp-btn sp-btn--gold" style="width:100%;justify-content:space-between;">
+                                <span>Get Started</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+                            </button>
+                            <p id="responseMsg" class="sp-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clean Minimal Footer -->
+        <footer class="sp-footer">
+            <div class="sp-container">
+                <div class="sp-footer-bar">
+                    <a href="#home"><img src="asset/images/section/Mihir Rana Signature.png.png" alt="Mihir Rana Signature" class="sp-sig" style="height:40px;"></a>
+                    <a href="mailto:mihirjariwala399@gmail.com" style="font-family:var(--font-mono);font-size:0.84rem;color:var(--gold);">mihirjariwala399@gmail.com</a>
+                    <a href="#home" class="sp-orb-btn" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 15l-6-6-6 6"/></svg></a>
+                </div>
+            </div>
         </footer>
-        <!-- /footer -->
+    </main>
 
+    <!-- Lightbox -->
+    <div class="sp-lb" id="sp-lb" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="sp-lb__bg" id="sp-lb-bg"></div>
+        <div class="sp-lb__box">
+            <button type="button" class="sp-lb__close" id="sp-lb-close" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+            <div class="sp-lb__stage" id="sp-lb-stage"><img id="sp-lb-img" src="" alt=""></div>
+            <div class="sp-lb__cap" id="sp-lb-cap"></div>
+        </div>
     </div>
-    <!-- End Wrapper -->
 
-    <!-- Javascript -->
-    <script src="asset/js/bootstrap.min.js"></script>
-    <script src="asset/js/jquery.min.js"></script>
-    <script src="asset/js/jquery.validate.min.js"></script>
-    <script src="asset/js/lazysize.min.js"></script>
-    <script src="asset/js/wow.min.js"></script>
-    <script src="asset/js/swiper-bundle.min.js"></script>
-    <script src="asset/js/swiper.js"></script>
-    <script src="asset/js/gsap.min.js"></script>
-    <script src="asset/js/Splitetext.js"></script>
-    <script src="asset/js/ScrollTrigger.min.js"></script>
-    <script src="asset/js/ScrollSmooth.js"></script>
-    <script src="asset/js/handleeffectgsap.js"></script>
-    <script src="asset/js/odometer.min.js"></script>
-    <script src="asset/js/counter.js"></script>
+    <div class="sp-toast" id="sp-toast" role="status" aria-live="polite"></div>
 
-    <script src="asset/js/infinityslide.js"></script>
-    <script src="asset/js/plugin.js"></script>
-    <script src="asset/js/lightbox.min.js"></script>
-    <script src="asset/js/main.js"></script>
-
-    <script>
-        const form = document.getElementById('form-contact');
-        const msg = document.getElementById('responseMsg');
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            msg.textContent = "Sending...";
-
-            const response = await fetch(form.action, {
-                method: 'POST',
-                body: new FormData(form),
-                headers: { 'Accept': 'application/json' }
-            });
-
-            if (response.ok) {
-                msg.textContent = "✅ Message sent successfully!";
-                form.reset();
-            } else {
-                msg.textContent = "❌ Something went wrong. Please try again.";
-            }
-        });
-
-        document.addEventListener('DOMContentLoaded', function () {
-            const tfBtnMenu = document.querySelector('.tf-btn-menu');
-            const tfSidebarMenu = document.querySelector('.tf-sidebar-menu');
-            const closeCanvas = document.querySelector('.tf-sidebar-menu .close-canvas');
-            const overlay = document.querySelector('.tf-sidebar-menu .overlay');
-
-            // Open sidebar menu
-            tfBtnMenu.addEventListener('click', function () {
-                tfSidebarMenu.classList.add('active');
-                document.body.style.overflow = 'hidden'; // Prevent background scrolling
-            });
-
-            // Close sidebar menu
-            function closeSidebar() {
-                tfSidebarMenu.classList.remove('active');
-                document.body.style.overflow = ''; // Restore scrolling
-            }
-
-            // Close when clicking close button
-            closeCanvas.addEventListener('click', closeSidebar);
-
-            // Close when clicking overlay
-            overlay.addEventListener('click', closeSidebar);
-
-            // Close when clicking menu links (optional)
-            const menuLinks = document.querySelectorAll('.sidebar-nav a');
-            menuLinks.forEach(link => {
-                link.addEventListener('click', closeSidebar);
-            });
-
-            // Close with Escape key
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && tfSidebarMenu.classList.contains('active')) {
-                    closeSidebar();
-                }
-            });
-
-            // --- Interactive Node-Constellation Particle Canvas Backdrop ---
-            const canvas = document.createElement('canvas');
-            canvas.id = 'bg-canvas';
-            document.getElementById('wrapper').insertBefore(canvas, document.querySelector('.dark-grid-bg'));
-
-            const style = document.createElement('style');
-            style.innerHTML = `
-                #bg-canvas {
-                    position: fixed;
-                    left: 0;
-                    top: 0;
-                    width: 100vw;
-                    height: 100vh;
-                    z-index: -45;
-                    pointer-events: none;
-                }
-            `;
-            document.head.appendChild(style);
-
-            const ctx = canvas.getContext('2d');
-            let particles = [];
-            const maxParticles = 75;
-            let mouse = { x: null, y: null, radius: 150 };
-
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            window.addEventListener('resize', resize);
-            resize();
-
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-                document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-                document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-            });
-
-            window.addEventListener('mouseout', () => {
-                mouse.x = null;
-                mouse.y = null;
-            });
-
-            class Particle {
-                constructor() {
-                    this.x = Math.random() * canvas.width;
-                    this.y = Math.random() * canvas.height;
-                    this.size = Math.random() * 1.5 + 0.6;
-                    this.speedX = Math.random() * 0.3 - 0.15;
-                    this.speedY = Math.random() * 0.3 - 0.15;
-                }
-                update() {
-                    this.x += this.speedX;
-                    this.y += this.speedY;
-
-                    if (this.x < 0 || this.x > canvas.width) this.speedX = -this.speedX;
-                    if (this.y < 0 || this.y > canvas.height) this.speedY = -this.speedY;
-
-                    if (mouse.x !== null && mouse.y !== null) {
-                        let dx = mouse.x - this.x;
-                        let dy = mouse.y - this.y;
-                        let dist = Math.sqrt(dx*dx + dy*dy);
-                        if (dist < mouse.radius) {
-                            this.x += dx * 0.005;
-                            this.y += dy * 0.005;
-                        }
-                    }
-                }
-                draw() {
-                    ctx.fillStyle = 'rgba(59, 130, 246, 0.4)';
-                    ctx.beginPath();
-                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-
-            for (let i = 0; i < maxParticles; i++) {
-                particles.push(new Particle());
-            }
-
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                particles.forEach(p => {
-                    p.update();
-                    p.draw();
-                });
-
-                for (let i = 0; i < particles.length; i++) {
-                    for (let j = i + 1; j < particles.length; j++) {
-                        let dx = particles[i].x - particles[j].x;
-                        let dy = particles[i].y - particles[j].y;
-                        let dist = Math.sqrt(dx*dx + dy*dy);
-
-                        if (dist < 110) {
-                            let alpha = (110 - dist) / 110 * 0.15;
-                            ctx.strokeStyle = `rgba(59, 130, 246, ${alpha})`;
-                            ctx.lineWidth = 0.6;
-                            ctx.beginPath();
-                            ctx.moveTo(particles[i].x, particles[i].y);
-                            ctx.lineTo(particles[j].x, particles[j].y);
-                            ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
-
-
-            // --- Works Pagination & Category Filters ---
-            const filterButtons = document.querySelectorAll('.works-filter-bar .filter-btn');
-            const projectCards = document.querySelectorAll('.works-wrap .works-item');
-            const loadMoreBtn = document.getElementById('works-load-more');
-
-            let currentFilter = 'all';
-            let visibleLimit = 6;
-            const itemsPerLoad = 6;
-
-            function filterProjects() {
-                let matchCount = 0;
-
-                projectCards.forEach(card => {
-                    const category = card.getAttribute('data-category');
-                    const matchesFilter = (currentFilter === 'all' || category === currentFilter);
-
-                    if (matchesFilter) {
-                        matchCount++;
-                        if (matchCount <= visibleLimit) {
-                            card.style.display = 'flex';
-                            card.style.opacity = '1';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-
-                const totalFiltered = Array.from(projectCards).filter(card => {
-                    return currentFilter === 'all' || card.getAttribute('data-category') === currentFilter;
-                }).length;
-
-                if (loadMoreBtn) {
-                    if (visibleLimit >= totalFiltered) {
-                        loadMoreBtn.style.display = 'none';
-                    } else {
-                        loadMoreBtn.style.display = 'inline-flex';
-                    }
-                }
-            }
-
-            filterButtons.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterButtons.forEach(b => {
-                        b.classList.remove('active');
-                        b.style.background = 'none';
-                        b.style.color = '#aaa';
-                    });
-                    btn.classList.add('active');
-                    btn.style.background = 'rgba(255, 255, 255, 0.03)';
-                    btn.style.color = '#fff';
-
-                    currentFilter = btn.getAttribute('data-filter');
-                    visibleLimit = 6;
-                    filterProjects();
-                });
-            });
-
-            if (loadMoreBtn) {
-                loadMoreBtn.addEventListener('click', () => {
-                    visibleLimit += itemsPerLoad;
-                    filterProjects();
-                });
-            }
-
-            filterProjects();
-        });
-    </script>
-
-    <!-- /Javascript -->
-
+    <script src="asset/js/spatial3d.js"></script>
 </body>
 
 </html>
