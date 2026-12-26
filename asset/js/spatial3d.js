@@ -276,31 +276,54 @@
   const cylScene = document.getElementById('sp-cyl-scene');
   const cylRing = document.getElementById('sp-cyl-ring');
   const cylFaces = Array.from(document.querySelectorAll('.sp-cyl-face'));
+  const cylCounter = document.getElementById('sp-cyl-counter');
   let cylAngle = 0;
   let cylIndex = 0;
 
   const layoutCylinder = () => {
     if (!cylRing || !cylFaces.length) return;
-    const radius = window.innerWidth < 600 ? 210 : 340;
-    const step = 360 / cylFaces.length;
+    const n = cylFaces.length;
+    const cardW = Math.min(400, window.innerWidth * 0.84);
+    const radius = Math.max(300, Math.round((cardW / 2) / Math.tan(Math.PI / n) + 34));
+    const step = 360 / n;
     cylFaces.forEach((face, i) => {
       face.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
-      const norm = ((i - cylIndex) % cylFaces.length + cylFaces.length) % cylFaces.length;
-      face.classList.toggle('is-front', norm === 0);
-      face.style.filter = norm === 0 ? 'brightness(1)' : 'brightness(0.58)';
+      const rawDist = Math.abs(i - cylIndex);
+      const dist = Math.min(rawDist, n - rawDist);
+      face.classList.toggle('is-front', dist === 0);
+      face.style.filter = dist === 0 ? 'brightness(1)' : dist === 1 ? 'brightness(0.68)' : 'brightness(0.38)';
+      face.style.opacity = dist <= 1 ? '1' : dist === 2 ? '0.62' : '0.28';
+      face.style.pointerEvents = dist <= 1 ? 'auto' : 'none';
     });
     cylRing.style.transform = `translateZ(-${radius}px) rotateY(${cylAngle}deg)`;
+    if (cylCounter) {
+      cylCounter.textContent = `${String(cylIndex + 1).padStart(2, '0')} / ${String(n).padStart(2, '0')}`;
+    }
   };
   window.addEventListener('resize', layoutCylinder, { passive: true });
   layoutCylinder();
 
   const spinCyl = (dir) => {
-    cylIndex = (cylIndex + dir + cylFaces.length) % cylFaces.length;
-    cylAngle -= dir * (360 / cylFaces.length);
+    const n = cylFaces.length;
+    cylIndex = (cylIndex + dir + n) % n;
+    cylAngle -= dir * (360 / n);
     layoutCylinder();
   };
   document.getElementById('sp-cyl-prev')?.addEventListener('click', () => spinCyl(-1));
   document.getElementById('sp-cyl-next')?.addEventListener('click', () => spinCyl(1));
+
+  // Click side card to spin it straight to front
+  cylFaces.forEach((face, i) => {
+    face.addEventListener('click', (e) => {
+      if (e.target.closest('a, button, [data-lightbox-src]')) return;
+      const n = cylFaces.length;
+      if (i === cylIndex) return;
+      let diff = i - cylIndex;
+      if (diff > n / 2) diff -= n;
+      if (diff < -n / 2) diff += n;
+      spinCyl(diff);
+    });
+  });
 
   // Drag to spin cylinder
   if (cylScene) {
@@ -444,6 +467,39 @@
       requestAnimationFrame(spinGlobe);
     };
     requestAnimationFrame(spinGlobe);
+  }
+
+  /* Interactive 3D Holographic Service Console */
+  const srvTabs = Array.from(document.querySelectorAll('.sp-srv-tab'));
+  const srvPanes = Array.from(document.querySelectorAll('.sp-srv-pane'));
+  const srvStage = document.getElementById('sp-srv-stage');
+
+  const setService = (idx) => {
+    srvTabs.forEach((t, i) => {
+      const act = i === idx;
+      t.classList.toggle('is-active', act);
+      t.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    srvPanes.forEach((p, i) => p.classList.toggle('is-active', i === idx));
+  };
+
+  srvTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => setService(idx));
+    tab.addEventListener('pointerenter', () => {
+      if (window.innerWidth > 960) setService(idx);
+    });
+  });
+
+  if (srvStage && fine && !reduced) {
+    srvStage.addEventListener('pointermove', (e) => {
+      const r = srvStage.getBoundingClientRect();
+      const rx = (0.5 - (e.clientY - r.top) / r.height) * 8;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 8;
+      srvStage.style.transform = `perspective(1200px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+    srvStage.addEventListener('pointerleave', () => {
+      srvStage.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
+    });
   }
 
   /* ------------------------------------------------------------------------
