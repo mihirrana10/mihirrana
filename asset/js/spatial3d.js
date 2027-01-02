@@ -205,46 +205,76 @@
     monolith.addEventListener('pointerleave', () => { tRotX = 0; tRotY = 0; });
   }
 
+  const dock = document.querySelector('.sp-dock');
+  let lastDockId = '';
+
+  const updateDockOverflow = () => {
+    if (!dock) return;
+    dock.classList.toggle('has-overflow', dock.scrollWidth > dock.clientWidth + 4);
+  };
+  window.addEventListener('resize', updateDockOverflow, { passive: true });
+  updateDockOverflow();
+
   const updateSpatial = () => {
     const sy = window.scrollY;
     const vh = Math.max(1, window.innerHeight);
     const max = Math.max(1, document.documentElement.scrollHeight - vh);
     const prog = Math.min(1, Math.max(0, sy / max));
+    const isMobile = window.innerWidth <= 900;
 
     if (depthFill) depthFill.style.transform = `scaleY(${prog.toFixed(3)})`;
     if (depthText) depthText.textContent = `Z ${String(Math.round(prog * 999)).padStart(3, '0')}M`;
 
-    // ScrollSpy
+    // ScrollSpy + auto-scroll active pill into view on mobile dock
     const probe = sy + vh * 0.36;
     let cur = spySections[0]?.id || 'home';
     for (const s of spySections) if (s.offsetTop <= probe) cur = s.id;
     dockLinks.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${cur}`));
+    if (cur !== lastDockId && dock && dock.scrollWidth > dock.clientWidth + 4) {
+      lastDockId = cur;
+      const actLink = dockLinks.find((l) => l.classList.contains('active'));
+      if (actLink) {
+        const left = actLink.offsetLeft - dock.clientWidth / 2 + actLink.offsetWidth / 2;
+        dock.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }
+    }
 
     if (reduced) return;
 
-    // Monolith floating + hover tilt + scroll lift
+    // Monolith floating + hover tilt + scroll lift (subtler on mobile)
     if (monolith) {
       mRotX += (tRotX - mRotX) * 0.1;
       mRotY += (tRotY - mRotY) * 0.1;
       const hp = Math.min(1.2, sy / (vh * 0.9));
-      monolith.style.transform =
-        `perspective(1400px) translate3d(0, ${(hp * 48).toFixed(1)}px, ${(-hp * 120).toFixed(1)}px) ` +
-        `rotateX(${(mRotX + hp * 14).toFixed(2)}deg) rotateY(${(mRotY - hp * 12).toFixed(2)}deg) scale(${(1 - hp * 0.08).toFixed(3)})`;
+      if (isMobile) {
+        monolith.style.transform = `perspective(1200px) translate3d(0, ${(hp * 16).toFixed(1)}px, 0) scale(${(1 - hp * 0.03).toFixed(3)})`;
+      } else {
+        monolith.style.transform =
+          `perspective(1400px) translate3d(0, ${(hp * 48).toFixed(1)}px, ${(-hp * 120).toFixed(1)}px) ` +
+          `rotateX(${(mRotX + hp * 14).toFixed(2)}deg) rotateY(${(mRotY - hp * 12).toFixed(2)}deg) scale(${(1 - hp * 0.08).toFixed(3)})`;
+      }
     }
 
-    // Z-axis fly-through depth on panels
-    flyEls.forEach((el) => {
-      const r = el.getBoundingClientRect();
-      const center = (r.top + r.height * 0.5 - vh * 0.5) / (vh * 0.78);
-      const c = Math.max(-1, Math.min(1, center));
-      const absC = Math.abs(c);
-      const tz = -absC * 110;
-      const rx = -c * 12;
-      const sc = 1 - absC * 0.07;
-      const op = Math.max(0.32, 1 - absC * 0.55);
-      el.style.transform = `perspective(1300px) translate3d(0, ${(c * 18).toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-      el.style.opacity = op.toFixed(3);
-    });
+    // Z-axis fly-through depth on desktop; keep crisp full-width aligned cards on mobile!
+    if (isMobile) {
+      flyEls.forEach((el) => {
+        el.style.transform = '';
+        el.style.opacity = '';
+      });
+    } else {
+      flyEls.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const center = (r.top + r.height * 0.5 - vh * 0.5) / (vh * 0.78);
+        const c = Math.max(-1, Math.min(1, center));
+        const absC = Math.abs(c);
+        const tz = -absC * 110;
+        const rx = -c * 12;
+        const sc = 1 - absC * 0.07;
+        const op = Math.max(0.32, 1 - absC * 0.55);
+        el.style.transform = `perspective(1300px) translate3d(0, ${(c * 18).toFixed(1)}px, ${tz.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        el.style.opacity = op.toFixed(3);
+      });
+    }
 
     requestAnimationFrame(updateSpatial);
   };
@@ -283,17 +313,24 @@
   const layoutCylinder = () => {
     if (!cylRing || !cylFaces.length) return;
     const n = cylFaces.length;
-    const cardW = Math.min(400, window.innerWidth * 0.84);
-    const radius = Math.max(300, Math.round((cardW / 2) / Math.tan(Math.PI / n) + 34));
+    const isMob = window.innerWidth <= 640;
+    const cardW = isMob ? Math.min(320, window.innerWidth * 0.84) : Math.min(400, window.innerWidth * 0.84);
+    const radius = Math.max(isMob ? 260 : 300, Math.round((cardW / 2) / Math.tan(Math.PI / n) + (isMob ? 18 : 34)));
     const step = 360 / n;
     cylFaces.forEach((face, i) => {
       face.style.transform = `rotateY(${i * step}deg) translateZ(${radius}px)`;
       const rawDist = Math.abs(i - cylIndex);
       const dist = Math.min(rawDist, n - rawDist);
       face.classList.toggle('is-front', dist === 0);
-      face.style.filter = dist === 0 ? 'brightness(1)' : dist === 1 ? 'brightness(0.68)' : 'brightness(0.38)';
-      face.style.opacity = dist <= 1 ? '1' : dist === 2 ? '0.62' : '0.28';
-      face.style.pointerEvents = dist <= 1 ? 'auto' : 'none';
+      if (isMob) {
+        face.style.filter = dist === 0 ? 'brightness(1)' : 'brightness(0.45)';
+        face.style.opacity = dist === 0 ? '1' : '0';
+        face.style.pointerEvents = dist === 0 ? 'auto' : 'none';
+      } else {
+        face.style.filter = dist === 0 ? 'brightness(1)' : dist === 1 ? 'brightness(0.68)' : 'brightness(0.38)';
+        face.style.opacity = dist <= 1 ? '1' : dist === 2 ? '0.62' : '0.28';
+        face.style.pointerEvents = dist <= 1 ? 'auto' : 'none';
+      }
     });
     cylRing.style.transform = `translateZ(-${radius}px) rotateY(${cylAngle}deg)`;
     if (cylCounter) {
@@ -442,7 +479,7 @@
         velX += (0.0014 - velX) * 0.02;
       }
 
-      const R = window.innerWidth < 540 ? 140 : 206;
+      const R = window.innerWidth < 540 ? 122 : 206;
       const cx = Math.cos(gRx), sx = Math.sin(gRx);
       const cy = Math.cos(gRy), sy = Math.sin(gRy);
 
